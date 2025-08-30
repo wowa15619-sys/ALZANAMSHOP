@@ -1,0 +1,146 @@
+```html
+<!-- BEGIN CODE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ALZANAM SHOP</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+  }
+  header {
+    background-color: #222;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+  }
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px;
+  }
+  .category {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px;
+    width: 200px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s;
+  }
+  .products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .product {
+    background-color: #fff;
+    border-radius: 8px;
+    width: 200px;
+    margin: 10px;
+    padding: 10px;
+    transition: background-color 0.5s;
+  }
+  .product img {
+    width: 100%;
+    border-radius: 4px;
+  }
+  button {
+    background-color: #007bff;
+    border: none;
+    outline: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome to ALZANAM SHOP</h1>
+  <p>Full-featured e-store with AI & automation</p>
+</header>
+
+<div class="categories" id="categories">
+  <div class="category" onclick="loadCategory('electronics')">Electronics</div>
+  <div class="category" onclick="loadCategory('fashion')">Fashion</div>
+  <div class="category" onclick="loadCategory('home')">Home & Garden</div>
+  <div class="category" onclick="loadCategory('toys')">Toys</div>
+</div>
+
+<h2 style="text-align:center;">Featured Products</h2>
+<div class="products" id="productsContainer">
+  <!-- Products will load here -->
+</div>
+
+<script>
+  const productsData = {
+    electronics: [
+      { name: "Fake Phone", price: 100, image: "https://via.placeholder.com/200x200?text=Phone" },
+      { name: "Fake Laptop", price: 300, image: "https://via.placeholder.com/200x200?text=Laptop" },
+      // more products
+    ],
+    fashion: [
+      { name: "Fake Shoes", price: 50, image: "https://via.placeholder.com/200x200?text=Shoes" },
+      { name: "Fake Bag", price: 80, image: "https://via.placeholder.com/200x200?text=Bag" },
+    ],
+    home: [
+      { name: "Fake Lamp", price: 20, image: "https://via.placeholder.com/200x200?text=Lamp" },
+    ],
+    toys: [
+      { name: "Fake Doll", price: 15, image: "https://via.placeholder.com/200x200?text=Doll" },
+    ]
+  };
+
+  function loadCategory(category) {
+    const container = document.getElementById('productsContainer');
+    container.innerHTML = '';
+    const products = productsData[category] || [];
+
+    products.forEach(p => {
+      const productDiv = document.createElement('div');
+      productDiv.className = 'product';
+
+      // Color changer
+      productDiv.onclick = () => {
+        productDiv.style.backgroundColor = getRandomColor();
+      }
+
+      productDiv.innerHTML = `
+        <img src="${p.image}" alt="${p.name}" />
+        <h3>${p.name}</h3>
+        <p>Price: $${p.price}</p>
+        <button onclick="addToCart('${p.name}', ${p.price})">Add to Cart</button>
+      `;
+      container.appendChild(productDiv);
+    });
+  }
+
+  function getRandomColor() {
+    const letters = '0123456789ABCDEF';
+    let color = '#';
+    for (let i=0; i<6; i++) {
+      color += letters[Math.floor(Math.random()16)];
+    }
+    return color;
+  }
+
+  function addToCart(name, price) {
+    alert(`Added ${name} to cart at $${price}`);
+    // Here, integrate your cart logic
+  }
+</script>
+
+</body>
+</html>
+<!-- END CODE -->
+```
